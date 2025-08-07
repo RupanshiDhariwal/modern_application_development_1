@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Edit Lyrics - Music
+{% endblock %}
+
+{% block content %}
+<h1>
+    Edit Lyrics
+</h1>
+<form method="post" class="form">
+  <label for="song_id" class="form-label">Song Id
+   <input type="number" id="song_id" name="song_id" class="form-control" value="{{lyrics.song_id}}">
+  </label>
+  <label for="title" class="form-label">Lyrics Title
+  <input type="text" id="title" name="title" class="form-control" value="{{lyrics.title}}">
+  </label>
+  <label for="content" class="form-label">Content
+    <textarea type="text" id="content" name="content" class="form-control custom-textarea" >{{lyrics.content}}</textarea>
+  </label>
+  <label for="user_id" class="form-label">
+     <input type="number" id="user_id" name="user_id" class="form-control" value="{{ user.user_id }}" style="display: none;"  required >
+  </label>
+  <input type="submit" value="save" class="btn btn-success">
+</form>
+{% endblock %}
+
+
+{% block style %}
+<style>
+    h1{
+        text-align: center;
+    }
+    .form{
+        margin-top: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .custom-textarea{
+        width: 200px;
+        height: 150px;
+    }
+</style>
+{% endblock %}

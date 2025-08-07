@@ -1,0 +1,69 @@
+{% extends 'layout.html' %}
+{% block title %}
+Admin Dashboard - Music
+{% endblock  %}
+{% block content %}
+<h1> Admin Dashboard</h1>
+<div  class="countBox">
+<p>Total Songs : <strong>{{ total_songs }}</strong></p>
+<p>Total Albums : <strong>{{ total_albums }}</strong></p>
+<p>Total Creators : <strong>{{total_creators}}</strong></p>
+<p>Total Users: <strong>{{ total_users }}</strong></p>
+</div>
+<div class="linkBox">
+  <a class="nav-link {% if active_link == 'admin' %} active-link{% endif %}" href="{{ url_for('admin') }}">Songs</a>  |
+  <a class="nav-link {% if active_link == 'adminalbum' %} active-link{% endif %}"  href="{{ url_for('adminalbum') }}">Albums</a>  |
+  <a class="nav-link {% if active_link == 'adminlyrics' %} active-link{% endif %}" href="{{ url_for('adminlyrics') }}">Lyrics</a>  |
+  <a class="nav-link {% if active_link == 'admincreator' %} active-link {% endif %}" href="{{ url_for('admincreator') }}">Creators</a>
+</div>
+<table class="table">
+<thead>
+   <tr>
+      <th>Song Id</th>
+      <th>Song title</th>
+      <th>Artist</th>
+      <th>Average Rating</th>
+      <th>Actions</th>
+      
+   </tr>
+</thead>
+<tbody>
+   {% for song in songs %}
+   <tr>
+      <td>{{ song.song_id }}</td>
+      <td>{{ song.title }}</td>
+      <td>{{ song.artist }}</td>
+      <td>{{ song.average_rating }}</td>
+      <td>
+         <a class="btn btn-danger" href="{{url_for('delete_song', id=song.song_id)}}">
+            <i class="fas fa-trash fa-xs"></i>
+            Delete
+         </a>
+      </td>
+   </tr>
+   {% endfor %}
+</tbody>
+</table>
+{% endblock %}
+
+{% block style %}
+<style>
+   h1{
+    text-align: center;
+ } 
+ .countBox{
+   display: flex;
+   flex-direction: row;
+   justify-content: space-between;
+ }
+ .linkBox{
+   display: flex;
+   width:150px;
+   justify-content: space-between;
+ }
+ .linkBox a.active-link{
+   color:red;
+ }
+</style>
+{% endblock %}
+

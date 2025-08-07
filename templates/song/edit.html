@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Edit Song - Music
+{% endblock %}
+
+{% block content %}
+<h1>
+   Edit Song 
+</h1>
+<form method="post" class="form">
+    <label for="title" class="form-label">title
+        <input type="text" name="title" id="title" class="form-control" required value="{{song.title}}" />
+    </label>
+    <label for="tumbnail" class="form-label">thumbnail
+        <input type="text" name="thumbnail" id="thumbnail" class="form-control" required value="{{song.thumbnail}}" />
+    </label>
+    <label for="track" class="form-label">track
+        <input type="text" name="track" id="track" class="form-control" required value="{{song.track}}"/>
+    </label>
+    <label for="artist" class="form-label">artist
+        <input type="text" name="artist" id="artist" class="form-control" required value="{{song.artist}}"/>
+    </label>
+    <label for="album" class="form-label">album
+        <select id="album" name="album" class="form-select">
+            {% for album in albums %}
+                <option  value="{{ album['album_id'] }}">{{ album['name'] }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label for="genre" class="form-label">genre
+        <input type="text" name="genre" id="genre" class="form-control" value="{{song.genre}}">
+    </label>
+    <label for="duration" class="form-label">duration
+        <input type="text" name="duration" id="duration" class="form-control" value="{{song.duration}}">
+    </label>
+    <label for="release_date" class="form-label">release_date
+        <input type="date" name="release_date" id="release_date" class="form-control" value="{{song.release_date}}" >
+    </label>
+    <label for="user_id" class="form-label">
+        <input type="number" name="user_id" id="user_id" class="form-control" value="{{user.user_id}}" style="display: none;" required/>
+    </label>
+    <input type="submit" value="Save" class="btn btn-success">
+</form>
+{% endblock %}
+
+{% block style %}
+<style>
+    h1{
+        text-align: center;
+    }
+    .form{
+     margin-top: 32px;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+    }
+</style>
+{% endblock %}

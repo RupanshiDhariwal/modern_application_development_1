@@ -1,0 +1,43 @@
+{% extends  'layout.html' %}
+
+{% block title %}
+All Lyrics - Music
+{% endblock %}
+
+{% block content %}
+<h1>All Lyrics</h1>
+{% for lyric in lyrics %}
+<div class="outerbox">
+<a href=" {{ url_for('lyric_page', id=lyric['lyrics_id']) }}" class="lyrics">
+   <h2>{{ lyric['title'] }}</h2>
+   <p>Content: {{ lyric['content'].split('\n')[0] }}</p>
+  
+</a>
+<a class="btn btn-outline-primary  ratebutton" href="{{ url_for('ratelyrics', id=lyric.lyrics_id) }}">Rate</a>
+</div>
+{% endfor %}
+{% endblock %}
+
+{% block style %}
+<style>
+.lyrics{
+    width: 100%;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border:1px solid rgb(255, 140, 0);
+    padding:10px;
+    background-color: rgb(255, 238, 181);
+}
+.ratebutton{
+    margin-top: 0px;
+    margin-bottom: 5px;
+}
+.outerbox{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+</style>
+{% endblock %}
+

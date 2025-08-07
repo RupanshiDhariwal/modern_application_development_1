@@ -1,0 +1,73 @@
+{% extends 'Layout.html' %}
+
+{% block title %}
+PlayList - Music
+{% endblock %}
+
+{% block content %}
+<h1>
+    Playlist Dashboard
+</h1>
+<div class="heading">
+    <p>PlayList</p>
+    <a class="btn btn-success" href="{{url_for('new_playlist')}}">
+        <i class="fas fa-plus fa-xs"></i>
+        Create New
+    </a>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <td>Playlist Name</td>
+            <td>Actions</td>
+            <td>Add Song</td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for playlist in playlists %}
+        <tr>
+            <td>{{playlist.playlist_name}}</td>
+            <td>
+                <a href="{{url_for('show_playlist' , id=playlist.playlist_id)}}" class="btn btn-outline-success">
+                    <i class="fas fa-search"></i>
+                    Show
+                </a>
+                <a href="{{url_for('edit_playlist', id=playlist.playlist_id)}}", class="btn btn-primary">
+                    <i class="fas fa-edit fa-xs" ></i>
+                    Edit
+                </a>
+                <a href="{{url_for('delete_playlist', id=playlist.playlist_id)}}", class="btn btn-danger">
+                    <i class="fas fa-trash fs-xs"></i>
+                    Delete
+                </a>
+            </td>
+            <td>
+                <a href="{{url_for('playlistSong', id=playlist.playlist_id)}}", class="btn btn-outline-primary">
+                    <i class="fas fa-plus fa-xs"></i>
+                    Add Song
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+{% block style %}
+ <style>
+   .heading{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+   }
+   h1, h2{
+    text-align: center;
+   }
+   .linkBox{
+    display: flex;
+    width: 150px;
+    justify-content: space-between;
+   }
+ </style>
+{% endblock %}
+

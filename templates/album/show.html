@@ -1,0 +1,162 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Show Album - Music
+{% endblock %}
+
+{% block content %}
+<h1>
+    Details of {{album.name}} album
+</h1>
+<p><strong>Name : </strong>{{album.name}}</p>
+<p><strong>Artist : </strong>{{album.artist}}</p>
+<p><strong>Release Date : </strong>{{album.date}}</p>
+<div class="song-list">
+    {% for song in songs %}
+     <div class="song">
+         <img src="{{ url_for('serve_image', filename=song.thumbnail) }}" alt="{{ song.title }}" class="song-image">
+         <h3>{{ song.title }}</h3>
+         <p>{{ song.artist }}</p>
+        
+        
+         <div class="controls">
+             <button class="play-button" onclick="playAudio('{{ song.track }}', '{{ song.title }}')">Play</button>
+             <button class="pause-button" onclick="pauseAudio()">Pause</button>
+             <button class="close-button" onclick="stopAudio()">Stop</button>
+         </div>
+         <a class="btn btn-outline-primary ratebtn" href="{{ url_for('ratesong', id=song.song_id) }}">RateSong</a>
+         
+     </div>
+    {% endfor %}
+    
+ </div>
+ <footer class="fixed-audio">
+ <audio id="myAudio" class="audio-bar" controls>
+     <source src="" type="audio/mp3">
+     Your brouser does not support the audio element.
+ </audio>
+ <p id="currentSong" class="audioText"></p>
+ </footer>
+ <script>
+   var audio = document.getElementById('myAudio')
+   var audiotext = document.getElementById('currentSong')
+ 
+   function playAudio(audioPath, title) {
+       var sourceUrl = "{{ url_for('serve_audio', filename='') }}" + audioPath;
+       audio.src = sourceUrl;
+       audio.play();
+       audiotext.textContent = 'Now playing: ' + title;
+   }
+ 
+   function pauseAudio() {
+       if (audio) {
+           audio.pause();
+       }
+   }
+ 
+   function stopAudio() {
+       if (audio) {
+           audio.pause();
+           audio.currentTime = 0;
+       }
+   }
+ </script>
+ 
+ {% endblock %}
+ 
+ {% block style %}
+ <style>
+     h1{
+         text-align: center;
+     }
+   .song-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+   }
+   .song{
+     border: 1px solid #ddd;
+     padding: 10px;
+     border-radius: 8px;
+     width: 200px;
+     text-align: center;
+   }
+   
+   .ratebtn{
+     margin-top: 5px;
+     padding: 2px;
+   }
+   .song-image{
+     width: 100%;
+     height: auto;
+     border-radius:8px;
+     margin-bottom: 10px;
+   }
+   .song h3{
+     margin: 0;
+     font-size: 1.2em;
+   }
+ 
+   .song p{
+     margin: 5px 0 0;
+     color: #555;
+     font-size: 1em;
+   }
+ 
+   .audio-bar{
+     width: 100%;
+     margin-top: 10px;
+     outline: none;
+   }
+ 
+   .audioText{
+     color:rgb(68, 1, 123);
+     font-size:large
+   }
+ 
+   .play-button, .pause-button, .close-button{
+     cursor: pointer;
+     background-color: #4CAF50;
+     color:white;
+     border: none;
+     padding: 2px 4px;
+     text-align: center;
+     text-decoration: none;
+     display: inline-block;
+     font-size: 14px;
+     border-radius: 4px;
+     margin-top: 10px;
+   }
+   .controls{
+     display: flex;
+     justify-content: space-around;
+     align-items: center;
+     margin-top: 10px;
+   }
+   .fixed-audio {
+     position: fixed;
+     bottom: 0;
+     left:0;
+     width:100%;
+     background-color: #f1f1f1;
+     padding:10px;
+     text-align:center;
+   }
+   p{
+    text-align: center;
+   }
+   /* .progress-container {
+     flex-grow:1;
+     height: 10px;
+     background-color: #eee;
+     position: relative;
+     border-radius: 4px;
+     margin-top: 10px;
+   }
+   .progress-bar{
+     height:10px;
+     background-color:#4CAF50;
+     border-radius: 4px;
+   } */
+ </style>
+ {% endblock %}

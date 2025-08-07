@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Playlist Song - Music
+{% endblock %} 
+
+{% block content %}
+<h1>Add song to playlist</h1>
+<form method="post" class="form">
+    <select id="SongDropdown" name="song_id" class="form-select">
+        {% for song in songs %}
+       
+               <option value="{{ song['song_id'] }}" class="selectOption">{{ song['title'] }}</option>
+        {% endfor %}
+    </select>
+    <input type="text" id="playlist_id" name="playlist_id" class="form-control" value="{{playlist.playlist_id}}" style="display: none;" required>
+    <input type="submit" value="Save" class="btn btn-success">
+</form>
+{% endblock %}
+
+
+{% block style %}
+<style>
+    h1{
+        text-align: center;
+    }
+    .form{
+        margin: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .SongDropdown{
+        width: 100%;
+    }
+    .selectOption{
+        width: 100%;
+    }
+</style>
+{% endblock %}

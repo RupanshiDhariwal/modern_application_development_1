@@ -1,0 +1,257 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+User - Music
+{% endblock %}
+
+{% block content %}
+<h2>Songs</h2>
+<div class="section">
+    <div class="horizontal-scroll">
+      <ul class="song-list">
+        {% for song in songs %}
+        <li>
+            <div class="song-item">
+                <img src="{{ url_for('serve_image', filename=song.thumbnail) }}" alt="{{ song.title }}" class="song-image">
+                <h2>{{ song.title }}</h2>
+                <p>{{ song.artist }}</p>
+                <div class="controls">
+                    <button class="play-button" onclick="playAudio('{{ song.track }}', '{{ song.title }}')">Play</button>
+                    <button class="pause-button" onclick="pauseAudio()">Pause</button>
+                    <button class="close-button" onclick="stopAudio()">Stop</button>
+                </div>
+                <a class="btn btn-outline-primary ratebtn" href="{{ url_for('ratesong', id=song.song_id) }}">RateSong</a>
+            </div>
+        </li>
+        {% endfor %}
+        <li>
+            <a href="/allsongs" class="view-all-button song-button">ViewAll</a>
+        </li>
+      </ul>
+    </div>
+</div>
+
+<h2>Playlist</h2>
+<div class="section">
+    <div class="horizontal-scroll">
+    <ul class="playlist-list">
+        {% for playlist in playlists %}
+          <li>
+            <a  href="{{url_for('show_playlist' , id=playlist.playlist_id)}}" class="playlist-item" >
+                <h2>
+                    {{ playlist.playlist_name }}
+                </h2>
+            </a>
+          </li>
+        {% endfor %}
+        <li>
+            <a href="/allplaylist" class="view-all-button playlist-button" >ViewAll</a>
+        </li>
+    </ul>
+    </div>
+</div>
+
+<h2>Album</h2>
+<div class="section">
+    <div class="horizontal-scroll">
+    <ul class="album-list"> 
+        {% for album in albums %}
+          <li>
+            <a href="{{url_for('show_album', id=album.album_id)}}" class="album-item">
+               <h2>{{ album.name }}</h2>
+               <p>{{ album.artist }}</p>
+            </a>
+          </li>
+        {% endfor %}
+        <li>
+            <a href="/allalbums" class="view-all-button album-button">ViewAll</a>
+        </li>
+    </ul>
+    </div>
+</div>
+
+<footer class="fixed-audio">
+    <p id="currentSong" class="audioText"></p>
+    <audio id="myAudio" class="audio-bar" controls>
+        <source src="" type="audio/mp3">
+        Your brouser does not support the audio element.
+    </audio>
+    
+    </footer>
+
+<script>
+    var audio = document.getElementById('myAudio')
+    var audiotext = document.getElementById('currentSong')
+
+    function playAudio(audioPath, title) {
+        var sourceUrl = "{{ url_for('serve_audio', filename='') }}" + audioPath;
+        audio.src = sourceUrl;
+        audio.play();
+        audiotext.textContent = 'Now playing: ' + title;
+    }
+
+    function pauseAudio() {
+        if (audio) {
+            audio.pause();
+        }
+    }
+
+    function stopAudio() {
+        if (audio) {
+            audio.pause();
+            audio.currentTime = 0;
+        }
+    }
+</script>
+
+{% endblock %}
+
+{% block style %}
+<style>
+    h1{
+        margin-top:32px;
+        text-align: center;
+    }
+
+    body{
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    .section{
+        margin-top: 32px;
+        min-height: 100px;
+        position: relative;
+        margin-bottom: 30px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        overflow-x: auto;
+    }
+
+    .horizontal-scroll{
+        white-space: nowrap;
+    }
+    .horizontal-scroll ul{
+        list-style-type: none;
+        padding:0;
+        margin:0;
+    }
+    .horizontal-scroll li{
+        display: inline-block;
+        margin-right: 20px;
+    }
+
+    .song-item, .playlist-item, .album-item {
+        border:1px solid #ddd;
+        padding: 10px;
+        background-color: #f9f9f9;
+        border-radius: 5px;
+        align-items: center;
+    }
+    .album-item{
+        display: block;
+        text-decoration: none;
+    }
+
+    .playlist-item{
+        display: block;
+        text-decoration: none;
+    }
+
+    .song-item h2, .playlist-item h2, .album-item h2{
+        color: #333;
+    }
+
+    .album-item p{
+        color:#666;
+    }
+
+   
+    .view-all-button {
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            text-align: center;
+            text-decoration: none;
+            background-color: #4CAF50;
+            color:#fff;
+            padding: 10px 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            height: 70px;
+            width: 70px;
+        }
+    .playlist-button{
+            right: 10px;
+        }
+
+    .album-button{
+            right:10px;
+        }
+
+    .song-image{
+            width: 100%;
+            max-height: 100px;
+            border-radius:8px;
+            margin-top: 10px;
+    }
+
+    .audio-bar{
+    width: 100%;
+    outline: none;
+  }
+
+  .audioText{
+    color:rgb(68, 1, 123);
+    font-size:large;
+    margin:0px;
+  }
+
+  .play-button, .pause-button, .close-button{
+    cursor: pointer;
+    background-color: #4CAF50;
+    color:white;
+    border: none;
+    padding: 2px 4px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    border-radius: 4px;
+    margin-top: 10px;
+  }
+  .controls{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .fixed-audio {
+    position: fixed;
+    bottom: 0;
+    left:0;
+    width:100%;
+    height: 10%;
+    background-color: #f1f1f120;
+    padding:10px;
+    text-align:center;
+  }
+
+  .ratebtn{
+    margin-top: 5px;
+    padding: 2px;
+  }
+    
+</style>
+{% endblock %}
+
+
+

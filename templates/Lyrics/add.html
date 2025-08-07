@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Add Lyrics - Music
+{% endblock %}
+
+{% block content %}
+<h1>Add Lyrics</h1>
+<form method="post" class="form">
+    <select id="song_id" name="song_id" class="form-select">
+        {% for song in songs %}
+       
+               <option value="{{ song['song_id'] }}" class="selectOption">{{ song['title'] }}</option>
+        {% endfor %}
+    </select>
+    <label for="title" class="form-label">Lyrics Title
+        <input type="text" id="title" name="title" class="form-control" required>
+    </label>
+    <label for="content" class="form-label">Content
+        <textarea type="text" id="content" name="content" class="form-control custom-textarea" required></textarea>
+    </label>
+    <label for="user_id" class="form-label">
+        <input type="number" id="user_id" name="user_id" class="form-control" value="{{ user.user_id }}" style="display: none;" required>
+    </label>
+    <input type="submit" value="Save" class="btn btn-success">
+</form>
+{% endblock %}
+
+{% block style %}
+<style>
+h1{
+    text-align: center;
+}
+.form{
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.custom-textarea{
+    width: 200px;
+    height: 150px;
+}
+</style>
+{% endblock %}

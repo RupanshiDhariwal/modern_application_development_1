@@ -1,0 +1,54 @@
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="/">Music</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+              {% if user %}
+              <li class="nav-item">
+                <a class="nav-link" href="{{url_for('profile')}}">MyProfile</a>
+              </li>
+                  {% if not user.is_admin %}
+                      <li class="nav-item">
+                        <a class="nav-link" href="{{url_for('playlist')}}">MyPlaylist</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="{{url_for('allsongs')}}">AllSongs</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="{{url_for('allplaylists')}}">AllPlaylists</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="{{url_for('allalbums')}}">AllAlbums</a>
+                      </li>
+                      <li class="nav-items">
+                        <a class="nav-link" href="{{url_for('alllyrics')}}">AllLyrics</a>
+                      </li> 
+                          {% if user.role=='user' %}
+                            <li class="nav-items">
+                                  <a class="nav-link" href="{{url_for('registerconfirm', id=user.user_id)}}">Register as Creator</a>
+                            </li>
+                          {% endif %}
+                  {% endif %}
+              {% else %}
+              <li class="nav-item">
+                <a class="nav-link active"  href="{{url_for('login')}}">Login</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{url_for('register')}}">Register</a>
+              </li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      </nav> 
+
+
+<style>
+    .navbar{
+        width: 100%;
+    }
+</style>

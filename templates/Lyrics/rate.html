@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Rate Lyrics - Music
+{% endblock %} 
+
+{% block content %}
+<h1>Rate Lyrics</h1>
+<form method="post" class="form">
+    <select id="rating" name="rating" class="form-select">
+       <option value="1" class="selectOption">1</option>
+       <option value="2" class="selectOption">2</option>
+       <option value="3" class="selectOption">3</option>
+       <option value="4" class="selectOption">4</option>
+       <option value="5" class="selectOption">5</option>  
+    </select>
+    <input type="text" id="user_id" name="user_id" class="form-control" value="{{ user.user_id }}" style="display: none;" required>
+    <input type="submit" value="Save" class="btn btn-success">
+</form>
+{% endblock %}
+
+
+{% block style %}
+<style>
+    h1{
+        text-align: center;
+    }
+    .form{
+        margin: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .SongDropdown{
+        width: 100%;
+    }
+    .selectOption{
+        width: 100%;
+    }
+</style>
+{% endblock %}

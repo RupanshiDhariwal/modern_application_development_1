@@ -1,0 +1,70 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Lyrics - Music
+{% endblock %}
+
+{% block content %}
+<h1> Admin Dashboard</h1>
+<div class="linkBox">
+  <a class="nav-link {% if active_link == 'admin' %} active-link{% endif %}" href="{{ url_for('admin') }}">Songs</a>  |
+  <a class="nav-link {% if active_link == 'adminalbum' %} active-link{% endif %}"  href="{{ url_for('adminalbum') }}">Albums</a>  |
+  <a class="nav-link {% if active_link == 'adminlyrics' %} active-link{% endif %}" href="{{ url_for('adminlyrics') }}">Lyrics</a>  |
+  <a class="nav-link {% if active_link == 'admincreator' %} active-link {% endif %}" href="{{ url_for('admincreator') }}">Creators</a>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Lyrics Id</th>
+            <th>Title</th>
+            <th>Content</th>
+            <th>song Id</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for lyric in lyrics %}
+        <tr>
+            <td>{{lyric.lyrics_id}}</td>
+            <td>{{lyric.title}}</td>
+            <td>
+                {% set lines = lyric.content.splitlines() %}
+                {{ lines[0] + '...' }}
+            </td>
+            <td>{{lyric.song_id}}</td>
+            <td>
+                <a class="btn btn-danger" href="{{url_for('delete_lyrics', id=lyric.lyrics_id)}}">
+                    <i class="fas fa-trash fa-xs"></i>
+                    Delete
+                </a>
+
+            </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+{% block style %}
+ <style>
+    .heading{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .linkBox{
+        display: flex;
+        justify-content: space-around;
+        width: 150px;
+    }
+    h1,h2{
+        text-align: center;
+    }
+    .linkBox a.active-link{
+        color:red
+    }
+
+ </style>
+{% endblock %}
+
+   

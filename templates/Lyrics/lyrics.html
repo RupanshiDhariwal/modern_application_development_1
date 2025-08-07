@@ -1,0 +1,85 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Lyrics - Music
+{% endblock %}
+
+{% block content %}
+<h1>Creator Dashboard</h1>
+<div class="heading">
+    <div class="linkBox">
+        <a class="nav-link {% if active_link == 'creator' %}active-link{% endif %}" href="{{url_for('creator')}}">MySongs</a>  |  
+        <a class="nav-link {% if active_link == 'lyrics' %}active-link{% endif %}" href="{{url_for('lyrics')}}">MyLyrics</a>  |
+        <a class="nav-link {% if active_link == 'album' %}active-link{% endif %}" href="{{url_for('album')}}">MyAlbum</a>
+    </div>
+    <a class="btn btn-success" href="{{url_for('add_lyrics')}}">
+        <i class="fas fa-plus fa-xs"></i>
+        Add
+    </a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Lyrics Id</th>
+            <th>Title</th>
+            <th>Content</th>
+            <th>song Id</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for lyric in lyrics %}
+        <tr>
+            <td>{{lyric.lyrics_id}}</td>
+            <td>{{lyric.title}}</td>
+            <td>
+                {% set lines = lyric.content.splitlines() %}
+                {{ lines[0] + '...' }}
+            </td>
+            <td>{{lyric.song_id}}</td>
+            <td>
+                <a href="{{url_for('show_lyrics', id=lyric.lyrics_id)}}" class="btn btn-outline-success">
+                    <i class="fas fa-search"></i>
+                    Show
+                </a>
+                <a class="btn btn-primary" href="{{url_for('edit_lyrics',id=lyric.lyrics_id)}}">
+                    <i class="fas fa-edit fa-xs"></i>
+                    <i></i>
+                    Edit
+                </a>
+                <a class="btn btn-danger" href="{{url_for('delete_lyrics', id=lyric.lyrics_id)}}">
+                    <i class="fas fa-trash fa-xs"></i>
+                    Delete
+                </a>
+
+            </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+{% block style %}
+ <style>
+    .heading{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .linkBox{
+        display: flex;
+        justify-content: space-around;
+        width: 150px;
+    }
+    h1,h2{
+        text-align: center;
+    }
+    .linkBox a.active-link{
+        color:red
+    }
+
+ </style>
+{% endblock %}
+
+   

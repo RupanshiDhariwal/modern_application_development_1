@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+All Albums - Music
+{% endblock %}
+
+{% block content %}
+<h1>All Albums</h1>
+{% for album in albums %}
+<a href="{{url_for('show_album', id=album.album_id)}}"  class="album">
+   <h2>{{ album['name'] }}</h2>
+   <p>Artist: {{ album['artist'] }}</p>
+   <p>Release Date: {{ album['release_date'] }}</p>
+</a>
+{% endfor %}
+{% endblock %}
+
+{% block style %}
+<style>
+    h1{
+        align-items: center;
+    }
+    .album{
+         display: block;
+         text-decoration: none;
+         border: 1px solid rgb(4, 96, 201);
+         padding:10px;
+         margin-bottom: 10px;
+         background-color: rgb(107, 238, 234);
+         
+    }
+</style>
+{% endblock %}

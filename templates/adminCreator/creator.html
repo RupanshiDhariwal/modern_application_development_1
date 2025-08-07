@@ -1,0 +1,64 @@
+{% extends 'layout.html' %}
+{% block title %}
+Admin Dashboard - Music
+{% endblock  %}
+{% block content %}
+<h1> Admin Dashboard</h1>
+<div class="linkBox">
+  <a class="nav-link {% if active_link == 'admin' %} active-link{% endif %}" href="{{ url_for('admin') }}">Songs</a>  |
+  <a class="nav-link {% if active_link == 'adminalbum' %} active-link{% endif %}"  href="{{ url_for('adminalbum') }}">Albums</a>  |
+  <a class="nav-link {% if active_link == 'adminlyrics' %} active-link{% endif %}" href="{{ url_for('adminlyrics') }}">Lyrics</a>  |
+  <a class="nav-link {% if active_link == 'admincreator' %} active-link {% endif %}" href="{{ url_for('admincreator') }}">Creators</a>
+</div>
+<table class="table">
+<thead>
+   <tr>
+      <th>User Id</th>
+      <th>User Name</th>
+      <th>User Email</th>
+      <th>User Username</th>
+      <th>User Status</th>
+      <th>Actions</th>
+   </tr>
+</thead>
+<tbody>
+   {% for newuser in users %}
+   <tr>
+      <td>{{ newuser.user_id }}</td>
+      <td>{{ newuser.name }}</td>
+      <td>{{ newuser.email }}</td>
+      <td>{{ newuser.username }}</td>
+      <td>{{ newuser.status.value }}</td>
+      <td>
+         <a class="btn btn-danger" href="{{url_for('changestatus', id=newuser.user_id)}}">
+            <i class="fas fa-trash fa-xs"></i>
+            Change Stauts
+         </a>
+      </td>
+   </tr>
+   {% endfor %}
+</tbody>
+</table>
+{% endblock %}
+
+{% block style %}
+<style>
+   h1{
+    text-align: center;
+ } 
+ .countBox{
+   display: flex;
+   flex-direction: row;
+   justify-content: space-between;
+ }
+ .linkBox{
+   display: flex;
+   width:150px;
+   justify-content: space-between;
+ }
+ .linkBox a.active-link{
+   color:red;
+ }
+</style>
+{% endblock %}
+
